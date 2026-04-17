@@ -3,37 +3,37 @@
    ============================================ */
 
 :root {
-  /* Backgrounds — pure black-ish, matte */
-  --bg-0: #030208;
-  --bg-1: #07050C;
-  --bg-2: #0B0814;
-  --bg-3: #11091C;
+  /* Backgrounds — charcoal / graphite, matte */
+  --bg-0: #0D0E10;
+  --bg-1: #121317;
+  --bg-2: #17181C;
+  --bg-3: #1E1F24;
 
-  /* Purples — matte / smoke / desaturated */
-  --purple-900: #160B22;
-  --purple-800: #21162F;
-  --purple-700: #2C1C42;
-  --purple-600: #3D2963;
-  --purple-500: #4A2F6B;
-  --purple-400: #5B3A7E;
-  --purple-300: #6B4591;
-  --purple-200: #8B6FAE;
+  /* Charcoals — matte / smoke / desaturated (kept as --purple-* for compat) */
+  --purple-900: #1A1B1F;
+  --purple-800: #232429;
+  --purple-700: #2C2D33;
+  --purple-600: #393A40;
+  --purple-500: #45464D;
+  --purple-400: #53545B;
+  --purple-300: #6A6C74;
+  --purple-200: #8A8C94;
 
   /* Text */
   --text-primary: rgba(255, 255, 255, 0.96);
-  --text-secondary: rgba(220, 210, 235, 0.66);
-  --text-tertiary: rgba(220, 210, 235, 0.40);
-  --text-muted: rgba(220, 210, 235, 0.24);
+  --text-secondary: rgba(225, 226, 230, 0.66);
+  --text-tertiary: rgba(225, 226, 230, 0.40);
+  --text-muted: rgba(225, 226, 230, 0.24);
 
-  /* Borders — matte purple */
-  --border-subtle: rgba(107, 69, 145, 0.10);
-  --border-default: rgba(107, 69, 145, 0.18);
-  --border-strong: rgba(139, 111, 174, 0.32);
+  /* Borders — matte charcoal */
+  --border-subtle: rgba(138, 140, 148, 0.10);
+  --border-default: rgba(138, 140, 148, 0.18);
+  --border-strong: rgba(170, 172, 180, 0.32);
 
   /* Accent — slightly more alive but still contained */
-  --accent: #7A55A8;
-  --accent-glow: 0 0 32px rgba(107, 69, 145, 0.32);
-  --accent-glow-strong: 0 0 48px rgba(139, 111, 174, 0.40);
+  --accent: #8A8C94;
+  --accent-glow: 0 0 32px rgba(138, 140, 148, 0.32);
+  --accent-glow-strong: 0 0 48px rgba(170, 172, 180, 0.40);
 
   /* Radius */
   --r-sm: 8px;
@@ -129,7 +129,7 @@ a { color: inherit; text-decoration: none; }
 .orb-1 {
   width: 680px;
   height: 680px;
-  background: radial-gradient(circle, #3D2963 0%, transparent 70%);
+  background: radial-gradient(circle, #393A40 0%, transparent 70%);
   top: -240px;
   left: -220px;
   animation: drift1 28s ease-in-out infinite;
@@ -139,7 +139,7 @@ a { color: inherit; text-decoration: none; }
 .orb-2 {
   width: 540px;
   height: 540px;
-  background: radial-gradient(circle, #4A2F6B 0%, transparent 70%);
+  background: radial-gradient(circle, #45464D 0%, transparent 70%);
   top: 40%;
   right: -180px;
   animation: drift2 34s ease-in-out infinite;
@@ -149,7 +149,7 @@ a { color: inherit; text-decoration: none; }
 .orb-3 {
   width: 460px;
   height: 460px;
-  background: radial-gradient(circle, #2C1C42 0%, transparent 70%);
+  background: radial-gradient(circle, #2C2D33 0%, transparent 70%);
   bottom: -180px;
   left: 40%;
   animation: drift3 40s ease-in-out infinite;
