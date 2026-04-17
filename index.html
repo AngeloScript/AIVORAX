@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#030208" />
+<meta name="description" content="AIVORAX — Automação com Inteligência Artificial. Sua operação trabalha enquanto você dorme: agentes que executam atendimento, vendas e back-office 24/7." />
+<title>AIVORAX — Automação com Inteligência Artificial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Scroll progress bar (top of viewport) -->
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+
+<!-- Noise overlay -->
+<div class="noise" aria-hidden="true"></div>
+
+<!-- Grain (svg turbulence) -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Vignette -->
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- Godrays — hero light shafts -->
+<div class="godrays" aria-hidden="true">
+  <div class="godrays-inner"></div>
+</div>
+
+<!-- Animated gradient orbs background -->
+<div class="orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Mesh grid background -->
+<div class="mesh" aria-hidden="true"></div>
+
+<!-- Section dot-nav -->
+<nav class="section-nav" id="sectionNav" aria-label="Navegação rápida de seções">
+  <ul>
+    <li><a href="#top" data-label="Início"><span class="sn-dot"></span></a></li>
+    <li><a href="#solucoes" data-label="Soluções"><span class="sn-dot"></span></a></li>
+    <li><a href="#arquitetura" data-label="Arquitetura"><span class="sn-dot"></span></a></li>
+    <li><a href="#como-funciona" data-label="Como funciona"><span class="sn-dot"></span></a></li>
+    <li><a href="#live" data-label="Live ops"><span class="sn-dot"></span></a></li>
+    <li><a href="#casos" data-label="Casos"><span class="sn-dot"></span></a></li>
+    <li><a href="#fundadores" data-label="Fundadores"><span class="sn-dot"></span></a></li>
+    <li><a href="#proposta" data-label="Proposta"><span class="sn-dot"></span></a></li>
+    <li><a href="#faq" data-label="FAQ"><span class="sn-dot"></span></a></li>
+    <li><a href="#contato" data-label="Contato"><span class="sn-dot"></span></a></li>
+  </ul>
+</nav>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-trail" id="cursorTrail" aria-hidden="true"></div>
+
+<!-- Global tooltip container -->
+<div class="tooltip-el" id="tooltipEl" role="tooltip" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="AIVORAX">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40">
+            <stop offset="0%" stop-color="#6B4591"/>
+            <stop offset="100%" stop-color="#2C1C42"/>
+          </linearGradient>
+        </defs>
+        <path d="M20 3 L37 33 L29 33 L20 17 L11 33 L3 33 Z" fill="url(#brandGrad)"/>
+        <circle cx="20" cy="26" r="3" fill="#8B6FAE"/>
+      </svg>
+      <span class="brand-text">AIVORAX</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#solucoes">Soluções</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#casos">Casos de uso</a>
+      <a href="#fundadores">Fundadores</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-cta">
+      <span class="kbd-hint" data-tooltip="Abra o formulário de agendamento"><kbd>⌘</kbd><kbd>K</kbd></span>
+      <a href="#contato" data-open-booking class="btn btn-primary btn-sm magnetic">
+        <span class="label-full">Agendar agora</span>
+        <span class="label-short">Agendar</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <button type="button" class="nav-burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav class="drawer-inner" aria-label="Menu móvel">
+    <a href="#solucoes">Soluções</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#casos">Casos de uso</a>
+    <a href="#fundadores">Fundadores</a>
+    <a href="#faq">FAQ</a>
+    <div class="drawer-cta">
+      <a href="#contato" data-open-booking class="btn btn-primary">Agendar agora</a>
+    </div>
+  </nav>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="badge reveal">
+      <span class="dot"></span>
+      <span>Powered by AI</span>
+      <span class="sep"></span>
+      <span class="badge-sub">v4.2 — agentes autônomos disponíveis</span>
+    </div>
+
+    <h1 class="hero-title split" data-split>
+      Sua operação trabalha<br>
+      <em>enquanto você dorme.</em>
+    </h1>
+
+    <p class="hero-sub reveal">
+      A AIVORAX constrói agentes de IA sob medida que executam processos inteiros da sua empresa
+      — atendimento, vendas, back-office — com precisão cirúrgica, 24 horas por dia, sem erro humano.
+    </p>
+
+    <div class="hero-ctas reveal">
+      <a href="#contato" data-open-booking class="btn btn-primary btn-lg btn-glow magnetic">
+        Quero automatizar minha operação
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#como-funciona" class="btn btn-ghost btn-lg">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Ver como funciona
+      </a>
+    </div>
+
+    <div class="hero-trust reveal">
+      <span>Empresas que confiam na AIVORAX</span>
+      <div class="trust-logos">
+        <div class="trust-logo">NOVARA</div>
+        <div class="trust-logo">HELIOPAY</div>
+        <div class="trust-logo">MERIDIA</div>
+        <div class="trust-logo">KRONOS</div>
+        <div class="trust-logo">ORBITAL</div>
+        <div class="trust-logo">LUMEN</div>
+      </div>
+    </div>
+
+    <!-- ORBITAL CONSTELLATION (visual) -->
+    <div class="orbital reveal" data-parallax="-0.06" aria-hidden="true">
+      <div class="orbital-core">
+        <div class="orbital-core-inner"></div>
+        <span class="orbital-label">AIVORAX core</span>
+      </div>
+      <div class="orbital-ring orbital-ring-1">
+        <span class="orbital-node"></span>
+        <span class="orbital-node"></span>
+        <span class="orbital-node"></span>
+      </div>
+      <div class="orbital-ring orbital-ring-2">
+        <span class="orbital-node"></span>
+        <span class="orbital-node"></span>
+        <span class="orbital-node"></span>
+        <span class="orbital-node"></span>
+      </div>
+      <div class="orbital-ring orbital-ring-3">
+        <span class="orbital-node"></span>
+        <span class="orbital-node"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero visual - floating dashboard mockup -->
+  <div class="hero-visual reveal" data-parallax="-0.1" aria-hidden="true">
+    <div class="mock-card mock-main">
+      <div class="mock-header">
+        <div class="mock-dots"><span></span><span></span><span></span></div>
+        <div class="mock-title">AIVORAX · control center</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-metric">
+          <div class="mock-label">Tarefas processadas hoje</div>
+          <div class="mock-value"><span data-counter="48217">0</span></div>
+          <div class="mock-bar"><div class="mock-bar-fill"></div></div>
+        </div>
+        <div class="mock-grid">
+          <div class="mock-stat"><span>Agentes ativos</span><strong>24</strong></div>
+          <div class="mock-stat"><span>SLA médio</span><strong>1.2s</strong></div>
+          <div class="mock-stat"><span>Precisão</span><strong>99.4%</strong></div>
+          <div class="mock-stat"><span>Uptime</span><strong>100%</strong></div>
+        </div>
+        <div class="mock-chart">
+          <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6B4591" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#6B4591" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="chart-area" d="M0,60 C30,50 45,30 75,35 C105,40 120,15 150,20 C180,25 195,45 225,40 C255,35 270,15 300,10 L300,80 L0,80 Z" fill="url(#chartGrad)"/>
+            <path class="chart-line" d="M0,60 C30,50 45,30 75,35 C105,40 120,15 150,20 C180,25 195,45 225,40 C255,35 270,15 300,10" fill="none" stroke="#8B6FAE" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="mock-card mock-float mock-f1">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B6FAE" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <div>
+        <strong>Pedido #8429 processado</strong>
+        <span>há 2 segundos</span>
+      </div>
+    </div>
+    <div class="mock-card mock-float mock-f2">
+      <div class="mock-avatar"></div>
+      <div>
+        <strong>Agente Atendimento</strong>
+        <span>resolveu 847 tickets hoje</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat reveal">
+      <div class="stat-num"><span data-counter="2400000" data-suffix="+">0</span></div>
+      <div class="stat-label">Tarefas automatizadas por mês</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num"><span data-counter="98" data-suffix="%">0</span></div>
+      <div class="stat-label">Redução de erro operacional</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num"><span data-counter="24" data-suffix="/7">0</span></div>
+      <div class="stat-label">Operação sem interrupção</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num"><span data-counter="150" data-suffix="+">0</span></div>
+      <div class="stat-label">Empresas transformadas</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÕES / O QUE FAZEMOS -->
+<section class="section" id="solucoes">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal"><span class="eyebrow-line"></span>O que fazemos</div>
+      <h2 class="section-title reveal">Automação que pensa.<br><em>Resultados que aparecem.</em></h2>
+      <p class="section-lead reveal">Construímos agentes de IA que operam como seus melhores funcionários — só que em escala, sem pausa, sem esquecimento e sem dia ruim.</p>
+    </div>
+
+    <div class="features">
+      <article class="feature reveal has-gradient-border" data-tilt>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Agentes Autônomos</h3>
+        <p>Agentes que executam fluxos inteiros — desde a leitura de um e-mail até o fechamento de um pedido no ERP — sem depender de humano no meio do caminho.</p>
+        <div class="feature-tag">Orquestração inteligente</div>
+      </article>
+
+      <article class="feature reveal has-gradient-border" data-tilt>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Atendimento Inteligente</h3>
+        <p>Resolva 80% dos chamados em segundos com agentes treinados na base de conhecimento da sua empresa. Humano só entra quando realmente importa.</p>
+        <div class="feature-tag">Omnichannel</div>
+      </article>
+
+      <article class="feature reveal has-gradient-border" data-tilt>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M18.7 8l-5.3 5.3-2.8-2.8L7 14.3"/></svg>
+        </div>
+        <h3>Inteligência Preditiva</h3>
+        <p>Modelos que antecipam churn, demanda, fraudes e gargalos antes deles acontecerem. Decisões que deixam de ser reação e viram vantagem.</p>
+        <div class="feature-tag">Machine Learning</div>
+      </article>
+
+      <article class="feature reveal has-gradient-border" data-tilt>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Back-office sem atrito</h3>
+        <p>Conciliação, notas, cadastros, relatórios. Tarefas repetitivas que consumiam dias do seu time agora rodam sozinhas em minutos.</p>
+        <div class="feature-tag">RPA + IA</div>
+      </article>
+
+      <article class="feature reveal has-gradient-border" data-tilt>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Integrações Sem Limites</h3>
+        <p>Conectamos à sua stack existente — SAP, Salesforce, TOTVS, Bling, APIs internas. Nada de rasgar e recomeçar. A gente encaixa.</p>
+        <div class="feature-tag">+200 conectores</div>
+      </article>
+
+      <article class="feature reveal has-gradient-border" data-tilt>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Segurança de Nível Bancário</h3>
+        <p>Criptografia ponta-a-ponta, LGPD por padrão, logs auditáveis e isolamento de dados. Sua informação não vira treinamento de ninguém.</p>
+        <div class="feature-tag">SOC 2 · LGPD</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CPU ARCHITECTURE — inteligência em ação -->
+<section class="cpu-section" id="arquitetura">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal center"><span class="eyebrow-line"></span>Inteligência em ação<span class="eyebrow-line"></span></div>
+      <h2 class="section-title center reveal">Como a IA trabalha<br><em>por dentro.</em></h2>
+      <p class="section-lead center reveal">Cada decisão passa por um núcleo orquestrador que distribui tarefas em paralelo — integrações, memória, ferramentas e raciocínio, trabalhando em tempo real.</p>
+    </div>
+
+    <div class="cpu-stage reveal">
+      <svg class="cpu-architecture" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <!-- path gradients: each path gets a subtle violet stroke gradient -->
+          <linearGradient id="cpu-grad-a" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(107,69,145,0)"/>
+            <stop offset="50%" stop-color="rgba(139,111,174,0.65)"/>
+            <stop offset="100%" stop-color="rgba(155,123,196,0.9)"/>
+          </linearGradient>
+          <linearGradient id="cpu-grad-b" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0%" stop-color="rgba(107,69,145,0)"/>
+            <stop offset="50%" stop-color="rgba(139,111,174,0.65)"/>
+            <stop offset="100%" stop-color="rgba(155,123,196,0.9)"/>
+          </linearGradient>
+          <!-- CPU core fill -->
+          <linearGradient id="cpu-core-fill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0B0814"/>
+            <stop offset="100%" stop-color="#16102A"/>
+          </linearGradient>
+          <!-- Text gradient -->
+          <linearGradient id="cpu-text-gradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#E8E0F5"/>
+            <stop offset="55%" stop-color="#9B7BC4"/>
+            <stop offset="100%" stop-color="#8B6FAE"/>
+          </linearGradient>
+          <!-- Glow filter -->
+          <filter id="cpu-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="1.2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- 8 circuit paths -->
+        <g stroke-width="0.35" fill="none">
+          <path d="M 10 20 h 79.5 q 5 0 5 5 v 24" stroke="url(#cpu-grad-a)"/>
+          <path d="M 180 10 h -69.7 q -5 0 -5 5 v 34"  stroke="url(#cpu-grad-b)"/>
+          <path d="M 130 20 v 21.8 q 0 5 -5 5 h -10"   stroke="url(#cpu-grad-b)"/>
+          <path d="M 170 80 v -21.8 q 0 -5 -5 -5 h -60" stroke="url(#cpu-grad-b)"/>
+          <path d="M 20 80 v -21.8 q 0 -5 5 -5 h 60"   stroke="url(#cpu-grad-a)"/>
+          <path d="M 30 90 v 32.1 q 0 5 5 5 h 10"      stroke="url(#cpu-grad-a)"/>
+          <path d="M 60 90 v 9.9 q 0 5 5 5 h 25.4"     stroke="url(#cpu-grad-a)"/>
+          <path d="M 180 90 v 9.9 q 0 5 -5 5 h -89.2 q -5 0 -5 5 v 24" stroke="url(#cpu-grad-b)"/>
+        </g>
+
+        <!-- CPU central rectangle -->
+        <rect x="70" y="40" width="60" height="20" rx="3"
+              fill="url(#cpu-core-fill)"
+              stroke="rgba(155,123,196,0.45)" stroke-width="0.4"/>
+        <!-- inner soft border -->
+        <rect x="72" y="42" width="56" height="16" rx="2.2"
+              fill="none"
+              stroke="rgba(232,224,245,0.18)" stroke-width="0.25"/>
+
+        <!-- 8 connector pads around the CPU -->
+        <g fill="rgba(139,111,174,0.85)">
+          <rect x="88"  y="37.5" width="4" height="2.5" rx="0.6"/>
+          <rect x="104" y="37.5" width="4" height="2.5" rx="0.6"/>
+          <rect x="118" y="37.5" width="4" height="2.5" rx="0.6"/>
+          <rect x="88"  y="60"   width="4" height="2.5" rx="0.6"/>
+          <rect x="104" y="60"   width="4" height="2.5" rx="0.6"/>
+          <rect x="118" y="60"   width="4" height="2.5" rx="0.6"/>
+          <rect x="67.5" y="46" width="2.5" height="4" rx="0.6"/>
+          <rect x="130"  y="46" width="2.5" height="4" rx="0.6"/>
+        </g>
+
+        <!-- Core pulse ring -->
+        <circle class="cpu-core-pulse" cx="100" cy="50" r="22" fill="none" stroke="rgba(139,111,174,0.35)" stroke-width="0.3"/>
+        <circle class="cpu-core-pulse cpu-core-pulse-2" cx="100" cy="50" r="28" fill="none" stroke="rgba(139,111,174,0.22)" stroke-width="0.2"/>
+
+        <!-- Label -->
+        <text class="cpu-label" x="100" y="53.5" font-size="5.2" text-anchor="middle">AIVORAX</text>
+
+        <!-- Module labels floating around the circuit -->
+        <g class="cpu-modules" font-family="JetBrains Mono, ui-monospace, monospace" font-size="3" fill="rgba(232,224,245,0.62)" text-anchor="middle">
+          <text x="10" y="17">NLU</text>
+          <text x="180" y="7">ROUTING</text>
+          <text x="130" y="17">MEMORY</text>
+          <text x="20" y="86">TOOLS</text>
+          <text x="170" y="86">VISION</text>
+          <text x="60" y="112">PLANNER</text>
+          <text x="130" y="112">EXEC</text>
+        </g>
+
+        <!-- animated lights along each path -->
+        <circle class="cpu-line-1" r="1.4" fill="#8B6FAE" filter="url(#cpu-glow)"/>
+        <circle class="cpu-line-2" r="1.4" fill="#E8E0F5" filter="url(#cpu-glow)"/>
+        <circle class="cpu-line-3" r="1.4" fill="#9B7BC4" filter="url(#cpu-glow)"/>
+        <circle class="cpu-line-4" r="1.4" fill="#6B4591" filter="url(#cpu-glow)"/>
+        <circle class="cpu-line-5" r="1.4" fill="#7A8FC4" filter="url(#cpu-glow)"/>
+        <circle class="cpu-line-6" r="1.4" fill="#9B7BC4" filter="url(#cpu-glow)"/>
+        <circle class="cpu-line-7" r="1.4" fill="#E8E0F5" filter="url(#cpu-glow)"/>
+        <circle class="cpu-line-8" r="1.4" fill="#5B3A7E" filter="url(#cpu-glow)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="section section-alt" id="como-funciona">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal"><span class="eyebrow-line"></span>Como funciona</div>
+      <h2 class="section-title reveal">Do diagnóstico ao <em>ROI</em>.<br>Em 30 dias.</h2>
+      <p class="section-lead reveal">Um processo provado em mais de 150 operações. Sem surpresa, sem projeto eterno, sem risco escondido.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-line" aria-hidden="true"><div class="timeline-line-fill"></div></div>
+
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Diagnóstico profundo</h3>
+          <p>Mapeamos cada processo crítico, identificamos gargalos e quantificamos o impacto financeiro de cada ponto de fricção. Você recebe um blueprint claro — não um PowerPoint bonito.</p>
+          <div class="step-meta">Semana 1</div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Construção sob medida</h3>
+          <p>Nossa equipe projeta agentes de IA específicos para o seu contexto. Integração nativa com sua stack, testes em ambiente espelho, zero risco para a operação real.</p>
+          <div class="step-meta">Semanas 2 e 3</div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Go-live assistido</h3>
+          <p>Colocamos em produção em fases controladas, com rollback pronto, observabilidade completa e um engenheiro AIVORAX junto do seu time em tempo real.</p>
+          <div class="step-meta">Semana 4</div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Evolução contínua</h3>
+          <p>Cada semana os agentes ficam mais precisos com base no seu próprio feedback e dados. Você só cresce — nós cuidamos do resto.</p>
+          <div class="step-meta">A partir do dia 30</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDADORES -->
+<section class="section" id="fundadores">
+  <div class="dot-pattern-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="dotpattern-fundadores" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+          <circle cx="1.2" cy="1.2" r="1.2" fill="rgba(139, 111, 174, 0.22)"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#dotpattern-fundadores)"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal"><span class="eyebrow-line"></span>Quem está por trás</div>
+      <h2 class="section-title reveal">Pessoas reais.<br><em>Operação real.</em></h2>
+      <p class="section-lead reveal">Não somos uma agência terceirizada. Quem desenha, quem implementa e quem assina contigo está aqui — com nome, rosto e responsabilidade direta pelo resultado.</p>
+    </div>
+
+    <div class="founders">
+      <!-- FUNDADOR 1 — substituir foto e nome -->
+      <article class="founder-card reveal has-gradient-border" data-tilt>
+        <div class="founder-photo">
+          <img class="founder-img" src="assets/founders/image.png" alt="Fundador AIVORAX" />
+          <div class="founder-photo-glow" aria-hidden="true"></div>
+        </div>
+        <div class="founder-body">
+          <div class="founder-role">Co-founder &amp; CEO</div>
+          <h3 class="founder-name">Lima</h3>
+          <p class="founder-bio">Operador antes de ser fundador. Liderou times de tecnologia em operações de alto volume e descobriu, na prática, onde a IA realmente economiza horas — e onde só economiza promessa.</p>
+          <div class="founder-socials">
+            <a href="#" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="#" aria-label="X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span>X / Twitter</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- FUNDADOR 2 — substituir foto e nome -->
+      <article class="founder-card reveal has-gradient-border" data-tilt>
+        <div class="founder-photo">
+          <img class="founder-img" src="assets/founders/image copy.png" alt="Sócio AIVORAX" />
+          <div class="founder-photo-glow" aria-hidden="true"></div>
+        </div>
+        <div class="founder-body">
+          <div class="founder-role">Co-founder &amp; CTO</div>
+          <h3 class="founder-name">Angelo</h3>
+          <p class="founder-bio">Engenheiro de IA com obsessão por sistemas que aguentam produção de verdade. Acredita que automação só vale quando tem rollback, observabilidade e responsável claro do outro lado.</p>
+          <div class="founder-socials">
+            <a href="#" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="#" aria-label="X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span>X / Twitter</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE OPS — feed em tempo real + terminal -->
+<section class="section section-alt" id="live">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal"><span class="eyebrow-line"></span>Acontecendo agora</div>
+      <h2 class="section-title reveal">A operação está <em>viva.</em></h2>
+      <p class="section-lead reveal">Uma amostra do que os agentes AIVORAX executam neste exato segundo, em produção, para clientes reais.</p>
+    </div>
+
+    <div class="live-grid">
+      <!-- Live feed -->
+      <div class="live-feed reveal">
+        <div class="live-feed-head">
+          <div class="live-dot"><span></span></div>
+          <span class="live-feed-title">Activity stream</span>
+          <span class="live-feed-meta">live · agora</span>
+        </div>
+        <ul class="live-feed-list" id="liveFeed">
+          <!-- preenchido por JS -->
+        </ul>
+      </div>
+
+      <!-- Terminal -->
+      <div class="live-terminal reveal">
+        <div class="term-head">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <span class="term-title">aivorax-agent · runtime</span>
+        </div>
+        <div class="term-body" id="termBody">
+          <div class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">aivorax run agent.atendimento --watch</span></div>
+          <div class="term-line term-out">[<span class="term-ok">ok</span>] booting agent runtime v4.2.1</div>
+          <div class="term-line term-out">[<span class="term-ok">ok</span>] connected to crm.novara.io</div>
+          <div class="term-line term-out">[<span class="term-ok">ok</span>] loaded 12 skills · 47 tools · 3 memory stores</div>
+          <div class="term-line term-out">[<span class="term-info">info</span>] listening on inbox/email, whatsapp, webchat</div>
+          <div class="term-line term-out">[<span class="term-ok">ok</span>] ticket #4821 → resolved in 2.3s</div>
+          <div class="term-line term-out">[<span class="term-ok">ok</span>] lead #2901 → qualified · pushed to crm</div>
+          <div class="term-line term-out">[<span class="term-ok">ok</span>] invoice #7733 → reconciled</div>
+          <div class="term-line term-typing"><span class="term-prompt">$</span> <span class="term-cursor">_</span></div>
+        </div>
+      </div>
+
+      <!-- Live metric card -->
+      <div class="live-metric reveal">
+        <div class="lm-row">
+          <div class="lm-label">Tempo economizado hoje</div>
+          <div class="lm-value"><span data-counter="42" data-suffix="h">0</span></div>
+          <div class="lm-bar"><div class="lm-bar-fill" data-pct="78"></div></div>
+        </div>
+        <div class="lm-row">
+          <div class="lm-label">Tarefas em execução</div>
+          <div class="lm-value lm-value-sm"><span data-counter="127">0</span></div>
+          <div class="lm-mini">
+            <div class="lm-mini-bar" data-pct="62"></div>
+            <div class="lm-mini-bar" data-pct="88"></div>
+            <div class="lm-mini-bar" data-pct="74"></div>
+            <div class="lm-mini-bar" data-pct="95"></div>
+            <div class="lm-mini-bar" data-pct="55"></div>
+            <div class="lm-mini-bar" data-pct="81"></div>
+          </div>
+        </div>
+        <div class="lm-row">
+          <div class="lm-label">Precisão média (24h)</div>
+          <div class="lm-value lm-value-sm"><span data-counter="994" data-suffix="‰">0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS DE USO -->
+<section class="section" id="casos">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal"><span class="eyebrow-line"></span>Casos de uso</div>
+      <h2 class="section-title reveal">Feito para quem <em>opera de verdade.</em></h2>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-list" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="varejo" role="tab">Varejo &amp; E-commerce</button>
+        <button type="button" class="tab-btn" data-tab="financeiro" role="tab">Financeiro</button>
+        <button type="button" class="tab-btn" data-tab="saude" role="tab">Saúde</button>
+        <button type="button" class="tab-btn" data-tab="logistica" role="tab">Logística</button>
+        <button type="button" class="tab-btn" data-tab="juridico" role="tab">Jurídico</button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="tab-panel active" data-tab="varejo">
+          <div class="panel-copy">
+            <h3>Varejo &amp; E-commerce</h3>
+            <p>Atendimento que converte, recuperação automática de carrinho, precificação dinâmica e gestão de estoque que se antecipa à demanda.</p>
+            <ul>
+              <li><span class="check"></span>Redução de 72% no tempo de resposta ao cliente</li>
+              <li><span class="check"></span>Aumento de 31% na taxa de conversão do checkout</li>
+              <li><span class="check"></span>Ruptura de estoque reduzida em 4x</li>
+            </ul>
+          </div>
+          <div class="panel-visual">
+            <div class="panel-card"><strong>R$ 4.8M</strong><span>Recuperados em carrinhos abandonados</span></div>
+            <div class="panel-card"><strong>1.2s</strong><span>Tempo médio de resposta</span></div>
+            <div class="panel-card"><strong>+31%</strong><span>Conversão checkout</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab="financeiro">
+          <div class="panel-copy">
+            <h3>Financeiro</h3>
+            <p>Conciliação bancária, análise de crédito, detecção de fraudes e atendimento regulatório — tudo operando em tempo real, com rastreabilidade total.</p>
+            <ul>
+              <li><span class="check"></span>Fraudes identificadas 14x mais rápido</li>
+              <li><span class="check"></span>Conciliação que levava 3 dias agora leva 20 minutos</li>
+              <li><span class="check"></span>Compliance automatizado com trilha auditável</li>
+            </ul>
+          </div>
+          <div class="panel-visual">
+            <div class="panel-card"><strong>99.7%</strong><span>Precisão anti-fraude</span></div>
+            <div class="panel-card"><strong>-87%</strong><span>Tempo de conciliação</span></div>
+            <div class="panel-card"><strong>24/7</strong><span>Monitoramento ativo</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab="saude">
+          <div class="panel-copy">
+            <h3>Saúde</h3>
+            <p>Triagem inteligente, agendamento otimizado, prontuário ativo e pré-autorização automática. Menos burocracia, mais cuidado com o paciente.</p>
+            <ul>
+              <li><span class="check"></span>Não-comparecimento reduzido em 48%</li>
+              <li><span class="check"></span>Pré-autorização de exames em minutos, não dias</li>
+              <li><span class="check"></span>LGPD e dados clínicos isolados por padrão</li>
+            </ul>
+          </div>
+          <div class="panel-visual">
+            <div class="panel-card"><strong>-48%</strong><span>No-show de consultas</span></div>
+            <div class="panel-card"><strong>6 min</strong><span>Pré-autorização média</span></div>
+            <div class="panel-card"><strong>100%</strong><span>Conformidade LGPD</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab="logistica">
+          <div class="panel-copy">
+            <h3>Logística</h3>
+            <p>Roteirização adaptativa, rastreio proativo, previsão de atraso e comunicação automática com o destinatário. A última milha, finalmente inteligente.</p>
+            <ul>
+              <li><span class="check"></span>Redução de 22% nos custos de transporte</li>
+              <li><span class="check"></span>SLA de entrega superior a 98%</li>
+              <li><span class="check"></span>Previsão de atraso com 6h de antecedência</li>
+            </ul>
+          </div>
+          <div class="panel-visual">
+            <div class="panel-card"><strong>-22%</strong><span>Custo por entrega</span></div>
+            <div class="panel-card"><strong>98.4%</strong><span>SLA cumprido</span></div>
+            <div class="panel-card"><strong>6h</strong><span>Antecipação de atraso</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab="juridico">
+          <div class="panel-copy">
+            <h3>Jurídico</h3>
+            <p>Análise de contratos em segundos, extração estruturada de cláusulas, monitoramento de processos e geração de minutas — mantendo o advogado no controle.</p>
+            <ul>
+              <li><span class="check"></span>Revisão de contratos 40x mais rápida</li>
+              <li><span class="check"></span>Monitoramento 24/7 de movimentações processuais</li>
+              <li><span class="check"></span>Minutas iniciais geradas em menos de 1 minuto</li>
+            </ul>
+          </div>
+          <div class="panel-visual">
+            <div class="panel-card"><strong>40x</strong><span>Mais rápido</span></div>
+            <div class="panel-card"><strong>100%</strong><span>Dos processos monitorados</span></div>
+            <div class="panel-card"><strong>60s</strong><span>Para gerar minuta</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRAÇÕES MARQUEE -->
+<section class="marquee-section">
+  <div class="container">
+    <div class="eyebrow center reveal"><span class="eyebrow-line"></span>Integrações nativas<span class="eyebrow-line"></span></div>
+    <h2 class="section-title center small reveal">Já conversa com <em>tudo que você usa.</em></h2>
+  </div>
+  <div class="marquee">
+    <div class="marquee-edge left" aria-hidden="true"><div class="edge-fade"></div></div>
+    <div class="marquee-edge right" aria-hidden="true"><div class="edge-fade"></div></div>
+    <div class="marquee-track">
+      <div class="chip">SAP</div><div class="chip">Salesforce</div><div class="chip">TOTVS</div>
+      <div class="chip">Bling</div><div class="chip">HubSpot</div><div class="chip">Slack</div>
+      <div class="chip">WhatsApp Business</div><div class="chip">Zendesk</div><div class="chip">Oracle</div>
+      <div class="chip">Shopify</div><div class="chip">VTEX</div><div class="chip">Microsoft 365</div>
+      <div class="chip">Google Workspace</div><div class="chip">Notion</div><div class="chip">Jira</div>
+      <!-- duplicate -->
+      <div class="chip">SAP</div><div class="chip">Salesforce</div><div class="chip">TOTVS</div>
+      <div class="chip">Bling</div><div class="chip">HubSpot</div><div class="chip">Slack</div>
+      <div class="chip">WhatsApp Business</div><div class="chip">Zendesk</div><div class="chip">Oracle</div>
+      <div class="chip">Shopify</div><div class="chip">VTEX</div><div class="chip">Microsoft 365</div>
+      <div class="chip">Google Workspace</div><div class="chip">Notion</div><div class="chip">Jira</div>
+    </div>
+  </div>
+  <div class="marquee marquee-reverse">
+    <div class="marquee-edge left" aria-hidden="true"><div class="edge-fade"></div></div>
+    <div class="marquee-edge right" aria-hidden="true"><div class="edge-fade"></div></div>
+    <div class="marquee-track">
+      <div class="chip">PostgreSQL</div><div class="chip">MongoDB</div><div class="chip">Stripe</div>
+      <div class="chip">Pagar.me</div><div class="chip">Asaas</div><div class="chip">RD Station</div>
+      <div class="chip">Pipedrive</div><div class="chip">Monday</div><div class="chip">ClickUp</div>
+      <div class="chip">Zapier</div><div class="chip">Make</div><div class="chip">n8n</div>
+      <div class="chip">API REST</div><div class="chip">GraphQL</div><div class="chip">Webhooks</div>
+      <!-- duplicate -->
+      <div class="chip">PostgreSQL</div><div class="chip">MongoDB</div><div class="chip">Stripe</div>
+      <div class="chip">Pagar.me</div><div class="chip">Asaas</div><div class="chip">RD Station</div>
+      <div class="chip">Pipedrive</div><div class="chip">Monday</div><div class="chip">ClickUp</div>
+      <div class="chip">Zapier</div><div class="chip">Make</div><div class="chip">n8n</div>
+      <div class="chip">API REST</div><div class="chip">GraphQL</div><div class="chip">Webhooks</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal"><span class="eyebrow-line"></span>Depoimentos</div>
+      <h2 class="section-title reveal">Quem opera com a AIVORAX<br><em>não volta atrás.</em></h2>
+    </div>
+
+    <div class="testimonials">
+      <figure class="testimonial reveal">
+        <div class="quote-mark">“</div>
+        <blockquote>Em 45 dias a AIVORAX eliminou 70% do trabalho manual do nosso SAC. O que era fila virou fluxo. O time finalmente faz o que importa.</blockquote>
+        <figcaption>
+          <div class="avatar" data-letter="M"></div>
+          <div>
+            <strong>Marina Castelo</strong>
+            <span>COO, Novara Retail</span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="testimonial reveal">
+        <div class="quote-mark">“</div>
+        <blockquote>Nossa conciliação levava 3 dias e dependia de 4 pessoas. Hoje acontece em 20 minutos, sozinha, com trilha auditável. Foi como ganhar uma filial inteira.</blockquote>
+        <figcaption>
+          <div class="avatar" data-letter="R"></div>
+          <div>
+            <strong>Rafael Tavares</strong>
+            <span>CFO, Heliopay</span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="testimonial reveal">
+        <div class="quote-mark">“</div>
+        <blockquote>O diferencial não é só a tecnologia — é como eles entendem processo. Parece que já trabalhavam aqui há anos antes do primeiro call.</blockquote>
+        <figcaption>
+          <div class="avatar" data-letter="J"></div>
+          <div>
+            <strong>Juliana Arruda</strong>
+            <span>Diretora de Operações, Meridia</span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="testimonial reveal">
+        <div class="quote-mark">“</div>
+        <blockquote>A gente já tinha tentado automatizar com outras três empresas. Só com a AIVORAX chegou em produção. Sério: mudou o jogo.</blockquote>
+        <figcaption>
+          <div class="avatar" data-letter="P"></div>
+          <div>
+            <strong>Paulo Henrique Lima</strong>
+            <span>CEO, Kronos Logística</span>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROPOSTA SOB MEDIDA (substitui pricing) -->
+<section class="section" id="proposta">
+  <div class="dot-pattern-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="dotpattern-proposta" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="1.3" cy="1.3" r="1.3" fill="rgba(139, 111, 174, 0.22)"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#dotpattern-proposta)"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal"><span class="eyebrow-line"></span>Investimento</div>
+      <h2 class="section-title reveal">Proposta sob medida.<br><em>Nada genérico.</em></h2>
+      <p class="section-lead reveal">Cada operação é única — então o plano também é. Nada de tabela engessada nem cobrança que cresce sem aviso.</p>
+    </div>
+
+    <div class="proposal-card reveal">
+      <div class="proposal-glow" aria-hidden="true"></div>
+      <div class="proposal-grid">
+        <div class="proposal-copy">
+          <div class="proposal-tag">
+            <span class="dot"></span>
+            <span>Diagnóstico antes de qualquer número</span>
+          </div>
+          <h3 class="proposal-title">Cada operação merece um plano <em>desenhado</em> para ela.</h3>
+          <p class="proposal-text">
+            Antes de falar em valor, a gente entende seu contexto: volume, sistemas, gargalos, time, prioridades. Só então desenhamos o escopo, o cronograma e o investimento — com clareza absoluta sobre o ROI esperado.
+          </p>
+          <ul class="proposal-list">
+            <li><span class="check"></span>Diagnóstico estratégico sem custo</li>
+            <li><span class="check"></span>Escopo, cronograma e ROI projetados em até 5 dias úteis</li>
+            <li><span class="check"></span>Modelo comercial flexível (mensal, projeto fechado ou performance)</li>
+            <li><span class="check"></span>Sem taxa de setup escondida, sem cláusula de fidelidade abusiva</li>
+          </ul>
+          <div class="proposal-ctas">
+            <a href="#contato" data-open-booking class="btn btn-primary btn-lg btn-glow magnetic">
+              Agendar agora
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="mailto:contato@aivorax.com" class="btn btn-ghost btn-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Enviar e-mail
+            </a>
+          </div>
+        </div>
+
+        <div class="proposal-aside" aria-hidden="true">
+          <div class="proposal-stat">
+            <div class="ps-label">Resposta inicial</div>
+            <div class="ps-value">&lt; 4h</div>
+            <div class="ps-meta">Em horário comercial</div>
+          </div>
+          <div class="proposal-stat">
+            <div class="ps-label">Diagnóstico</div>
+            <div class="ps-value">5 dias</div>
+            <div class="ps-meta">Sem custo, sem compromisso</div>
+          </div>
+          <div class="proposal-stat">
+            <div class="ps-label">Go-live médio</div>
+            <div class="ps-value">30 dias</div>
+            <div class="ps-meta">Do contrato à produção</div>
+          </div>
+          <div class="proposal-stat proposal-stat-feature">
+            <div class="ps-label">Modelo</div>
+            <div class="ps-value">Sob consulta</div>
+            <div class="ps-meta">Proposta personalizada após diagnóstico</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt" id="faq">
+  <div class="container faq-container">
+    <div class="section-head left">
+      <div class="eyebrow reveal"><span class="eyebrow-line"></span>Perguntas frequentes</div>
+      <h2 class="section-title reveal">Antes mesmo<br>de você <em>perguntar.</em></h2>
+      <p class="section-lead reveal">Não encontrou sua dúvida? Fale com a gente — respondemos em menos de 4 horas úteis.</p>
+      <a href="#contato" class="btn btn-ghost reveal">Falar com um especialista</a>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item reveal" open>
+        <summary>Quanto tempo leva pra estar em produção?</summary>
+        <div class="faq-body">Em média 30 dias do diagnóstico ao go-live. Projetos simples ficam prontos em 2 semanas; operações mais complexas com múltiplas integrações críticas podem levar até 60 dias. Tudo com cronograma contratual transparente.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Meus dados ficam seguros?</summary>
+        <div class="faq-body">Sim. Criptografia ponta-a-ponta, isolamento lógico por cliente, conformidade LGPD, SOC 2 Type II em processo de certificação, e garantia contratual de que seus dados nunca são usados para treinar modelos externos. Enterprise pode optar por infraestrutura dedicada ou on-premise.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Vocês substituem meu time?</summary>
+        <div class="faq-body">Não. Nós devolvemos tempo ao seu time. Os agentes cuidam do repetitivo, do previsível e do massivo — e seu time passa a fazer o trabalho que exige julgamento, relacionamento e estratégia. Operações que automatizam com a AIVORAX costumam crescer o time, não encolher.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>E se der problema depois de em produção?</summary>
+        <div class="faq-body">Toda implementação tem rollback imediato, observabilidade 24/7 e um engenheiro AIVORAX de plantão. No plano Scale e Enterprise, garantimos SLA contratual de resposta e resolução — com crédito automático se descumprido.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Preciso ter um time técnico interno?</summary>
+        <div class="faq-body">Não. Nós fazemos desde o mapeamento até a manutenção. Se você tiver um time técnico, melhor — trabalhamos em parceria próxima e passamos conhecimento. Se não tiver, cobrimos a operação inteira.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Como vocês cobram?</summary>
+        <div class="faq-body">Não trabalhamos com tabela engessada. Após o diagnóstico (gratuito) montamos uma proposta sob medida com escopo, cronograma e modelo comercial — pode ser mensalidade, projeto fechado ou performance. Sem taxa de setup escondida e sem letra miúda.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final-cta" id="contato">
+  <div class="container">
+    <div class="final-card reveal">
+      <div class="final-glow"></div>
+      <div class="eyebrow center"><span class="eyebrow-line"></span>Pronto para decolar?<span class="eyebrow-line"></span></div>
+      <h2 class="final-title">Sua operação está a<br><em>uma conversa</em> do próximo nível.</h2>
+      <p class="final-sub">Em 30 minutos a gente mostra exatamente quais processos seus valem ser automatizados primeiro — e quanto isso significa no seu P&amp;L nos próximos 12 meses.</p>
+      <div class="final-ctas">
+        <a href="#contato" data-open-booking class="btn btn-primary btn-lg btn-glow magnetic">
+          Agendar agora
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#casos" class="btn btn-ghost btn-lg">Ver casos de cliente</a>
+      </div>
+      <div class="final-meta">
+        <span><span class="dot-sm"></span>Resposta em até 4h úteis</span>
+        <span><span class="dot-sm"></span>Sem compromisso</span>
+        <span><span class="dot-sm"></span>100% em português</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- BOOKING MODAL -->
+<div class="modal" id="bookingModal" aria-hidden="true" role="dialog" aria-labelledby="bookingTitle">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel" role="document">
+    <button type="button" class="modal-close" aria-label="Fechar" data-close-modal>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-glow"></div>
+
+    <div class="modal-head">
+      <div class="eyebrow"><span class="eyebrow-line"></span>Agendar conversa</div>
+      <h3 id="bookingTitle" class="modal-title">Vamos mapear sua operação <em>em 30 minutos.</em></h3>
+      <p class="modal-sub">Preencha e a gente retorna em até 4 horas úteis com um horário.</p>
+    </div>
+
+    <form class="booking-form" id="bookingForm" novalidate>
+      <div class="form-row">
+        <label class="form-field">
+          <span class="form-label">Nome completo</span>
+          <input type="text" name="nome" required placeholder="Seu nome" autocomplete="name" />
+        </label>
+        <label class="form-field">
+          <span class="form-label">Empresa</span>
+          <input type="text" name="empresa" required placeholder="Nome da empresa" autocomplete="organization" />
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label class="form-field">
+          <span class="form-label">E-mail corporativo</span>
+          <input type="email" name="email" required placeholder="voce@empresa.com" autocomplete="email" />
+        </label>
+        <label class="form-field">
+          <span class="form-label">WhatsApp</span>
+          <input type="tel" name="telefone" required placeholder="(11) 98765-4321" autocomplete="tel" />
+        </label>
+      </div>
+
+      <label class="form-field">
+        <span class="form-label">Tamanho do time</span>
+        <div class="form-select-wrap">
+          <select name="tamanho" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="1-10">1 a 10 pessoas</option>
+            <option value="11-50">11 a 50 pessoas</option>
+            <option value="51-200">51 a 200 pessoas</option>
+            <option value="201-500">201 a 500 pessoas</option>
+            <option value="500+">Mais de 500 pessoas</option>
+          </select>
+          <svg class="form-select-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </label>
+
+      <label class="form-field">
+        <span class="form-label">O que você quer automatizar?</span>
+        <textarea name="descricao" rows="4" required placeholder="Ex: atendimento no WhatsApp, qualificação de leads, emissão de NF, cobrança..."></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" id="bookingSubmit" class="btn btn-primary btn-lg btn-glow magnetic">
+          <span class="btn-label">Enviar e agendar</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <span class="form-disclaimer">Ao enviar, você concorda em receber contato da AIVORAX.</span>
+      </div>
+    </form>
+
+    <div class="booking-success" id="bookingSuccess" hidden>
+      <div class="success-ring">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3>Recebemos sua solicitação.</h3>
+      <p>Em até 4 horas úteis um especialista vai entrar em contato com um horário sob medida.</p>
+      <button type="button" class="btn btn-ghost" data-close-modal>Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+          <defs>
+            <linearGradient id="brandGrad2" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0%" stop-color="#6B4591"/>
+              <stop offset="100%" stop-color="#2C1C42"/>
+            </linearGradient>
+          </defs>
+          <path d="M20 3 L37 33 L29 33 L20 17 L11 33 L3 33 Z" fill="url(#brandGrad2)"/>
+          <circle cx="20" cy="26" r="3" fill="#8B6FAE"/>
+        </svg>
+        <span class="brand-text">AIVORAX</span>
+      </div>
+      <p>Automação com Inteligência Artificial para empresas que levam a operação a sério.</p>
+      <form class="newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Enviado ✓';">
+        <input type="email" placeholder="seu@email.com" required aria-label="Email para newsletter">
+        <button type="submit" class="btn btn-primary btn-sm">Inscrever</button>
+      </form>
+    </div>
+
+    <div class="footer-col">
+      <h4>Produto</h4>
+      <a href="#solucoes">Soluções</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#casos">Casos de uso</a>
+      <a href="#proposta">Proposta</a>
+      <a href="#fundadores">Fundadores</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <a href="#">Sobre nós</a>
+      <a href="#">Clientes</a>
+      <a href="#">Carreiras</a>
+      <a href="#">Blog</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Recursos</h4>
+      <a href="#">Central de ajuda</a>
+      <a href="#">Documentação</a>
+      <a href="#">Status</a>
+      <a href="#">Segurança</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <a href="mailto:contato@aivorax.com">contato@aivorax.com</a>
+      <a href="#">+55 11 4000-0000</a>
+      <a href="#">São Paulo · Brasil</a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <div>© 2026 AIVORAX Tecnologia Ltda. Todos os direitos reservados.</div>
+    <div class="footer-socials">
+      <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
+      <a href="#" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="#" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB -->
+<a href="#contato" class="fab" aria-label="Falar com especialista">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span>Falar com especialista</span>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
